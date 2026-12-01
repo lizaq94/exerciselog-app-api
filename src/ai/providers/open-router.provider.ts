@@ -7,6 +7,7 @@ import {
 import { GenerateWorkoutDto } from '../dto/generate-workout.dto';
 import { HttpService } from '@nestjs/axios';
 import { lastValueFrom } from 'rxjs';
+import { isAxiosError } from 'axios';
 import * as Handlebars from 'handlebars';
 import * as fs from 'fs/promises';
 import * as path from 'path';
@@ -100,40 +101,44 @@ export class OpenRouterProvider {
 
       return choice;
     } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
       this.logger.error(
-        `OpenRouter API call failed: ${err.message}`,
+        `OpenRouter API call failed: ${message}`,
         OpenRouterProvider.name,
       );
-      if (err.response?.status === 401) {
-        throw new HttpException(
-          'OpenRouter API authentication failed - check your API key',
-          HttpStatus.UNAUTHORIZED,
-        );
-      }
 
-      if (err.response?.status === 429) {
-        throw new HttpException(
-          'OpenRouter API rate limit exceeded - please try again later',
-          HttpStatus.TOO_MANY_REQUESTS,
-        );
-      }
+      if (isAxiosError(err)) {
+        if (err.response?.status === 401) {
+          throw new HttpException(
+            'OpenRouter API authentication failed - check your API key',
+            HttpStatus.UNAUTHORIZED,
+          );
+        }
 
-      if (err.response?.status === 400) {
-        throw new HttpException(
-          'Invalid request to OpenRouter API - check payload format',
-          HttpStatus.BAD_REQUEST,
-        );
-      }
+        if (err.response?.status === 429) {
+          throw new HttpException(
+            'OpenRouter API rate limit exceeded - please try again later',
+            HttpStatus.TOO_MANY_REQUESTS,
+          );
+        }
 
-      if (err.code === 'ENOTFOUND' || err.code === 'ECONNREFUSED') {
-        throw new HttpException(
-          'Cannot connect to OpenRouter API - network error',
-          HttpStatus.BAD_GATEWAY,
-        );
+        if (err.response?.status === 400) {
+          throw new HttpException(
+            'Invalid request to OpenRouter API - check payload format',
+            HttpStatus.BAD_REQUEST,
+          );
+        }
+
+        if (err.code === 'ENOTFOUND' || err.code === 'ECONNREFUSED') {
+          throw new HttpException(
+            'Cannot connect to OpenRouter API - network error',
+            HttpStatus.BAD_GATEWAY,
+          );
+        }
       }
 
       throw new HttpException(
-        `OpenRouter API error: ${err.message}`,
+        `OpenRouter API error: ${message}`,
         HttpStatus.INTERNAL_SERVER_ERROR,
       );
     }

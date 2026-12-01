@@ -169,7 +169,7 @@ export class AuthService {
       return user;
     } catch (error) {
       this.logger.error(
-        `User validation failed: ${error?.stack}`,
+        `User validation failed: ${error instanceof Error ? error.stack : String(error)}`,
         AuthService.name,
       );
       throw new UnauthorizedException('Credentials are not valid.');
@@ -196,7 +196,7 @@ export class AuthService {
       return user;
     } catch (error) {
       this.logger.error(
-        `Refresh token verification failed: ${error?.stack}`,
+        `Refresh token verification failed: ${error instanceof Error ? error.stack : String(error)}`,
         AuthService.name,
       );
       throw new UnauthorizedException('Refresh token is not valid.');

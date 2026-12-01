@@ -16,7 +16,8 @@
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
-    "strict": false,
+    "strict": true,
+    "strictPropertyInitialization": false,
     "types": ["node", "jest", "multer"],
     "rootDir": "./"
   }

@@ -31,10 +31,13 @@ export class AiService {
 
       return workoutPlans;
     } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
       const contextualError = new Error(
-        `Failed to generate workout for goal "${generateWorkoutDto.goal}": ${error.message}`,
+        `Failed to generate workout for goal "${generateWorkoutDto.goal}": ${message}`,
       );
-      contextualError.stack = error.stack;
+      if (error instanceof Error) {
+        contextualError.stack = error.stack;
+      }
       throw contextualError;
     }
   }

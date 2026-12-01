@@ -8,6 +8,11 @@ updates:
       security:
         applies-to: security-updates
         patterns: ["*"]
+      # @nestjs/* packages peer-depend on each other, so a major bump of a
+      # single package can never resolve (see #120-#122). Ship them as one PR.
+      nestjs-major:
+        patterns: ["@nestjs/*"]
+        update-types: ["major"]
       minor-and-patch:
         update-types: ["minor", "patch"]
     ignore:

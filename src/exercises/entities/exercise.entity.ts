@@ -31,9 +31,9 @@ export class ExerciseEntity implements Exercise {
   @ApiProperty({
     description: 'Optional notes for the exercise',
     example: 'Focus on controlled movement',
-    required: false,
+    nullable: true,
   })
-  notes: string;
+  notes: string | null;
 
   @ApiProperty({
     description: 'A list of sets associated with the exercise',

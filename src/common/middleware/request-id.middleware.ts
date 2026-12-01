@@ -9,7 +9,7 @@ export class RequestIdMiddleware implements NestMiddleware {
     const requestId =
       (Array.isArray(headerRequestId) ? headerRequestId[0] : headerRequestId) ||
       randomUUID();
-    req['requestId'] = requestId;
+    (req as Request & { requestId?: string }).requestId = requestId;
     res.setHeader('x-request-id', requestId);
 
     next();

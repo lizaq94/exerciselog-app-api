@@ -30,10 +30,18 @@ export class OwnershipGuard implements CanActivate {
     [Resource.USER]: UserEntity,
   };
 
-  private findResource(resourceType: string, id: string) {
-    return this.databaseService[resourceType.toLowerCase()].findUnique({
-      where: { id },
-    });
+  private findResource(resourceType: Resource, id: string) {
+    const where = { where: { id } };
+    switch (resourceType) {
+      case Resource.WORKOUT:
+        return this.databaseService.workout.findUnique(where);
+      case Resource.EXERCISE:
+        return this.databaseService.exercise.findUnique(where);
+      case Resource.SET:
+        return this.databaseService.set.findUnique(where);
+      case Resource.USER:
+        return this.databaseService.user.findUnique(where);
+    }
   }
 
   private toEntity(resource: any, resourceType: Resource) {

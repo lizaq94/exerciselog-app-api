@@ -54,6 +54,16 @@ describe('WorkoutsController (e2e)', () => {
       });
     });
 
+    it('should return 400 when duration is missing', async () => {
+      const { agent, user } = await setupSingleUser(server);
+      const { name, notes } = createTestWorkoutData();
+
+      await agent
+        .post(`/users/${user.id}/workouts`)
+        .send({ name, notes })
+        .expect(400);
+    });
+
     it('should throw ForbiddenException when authenticated user tries to create workout for another user', async () => {
       const { agent1, user2 } = await setupTwoUsers(server);
 

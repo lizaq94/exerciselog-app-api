@@ -3,7 +3,17 @@ import { DatabaseService } from '../../src/database/database.service';
 /**
  * Default entities to clean in full cleanup
  */
-const DEFAULT_ENTITIES = ['upload', 'set', 'exercise', 'workout', 'user'];
+const DEFAULT_ENTITIES = [
+  'upload',
+  'set',
+  'exercise',
+  'workout',
+  'user',
+] as const;
+
+type CleanableEntity = (typeof DEFAULT_ENTITIES)[number];
+
+type DeletableDelegate = { deleteMany: (args: object) => Promise<unknown> };
 
 /**
  * Cleans the database by deleting all records from specified entities
@@ -13,15 +23,13 @@ const DEFAULT_ENTITIES = ['upload', 'set', 'exercise', 'workout', 'user'];
  */
 export const cleanDatabase = async (
   databaseService: DatabaseService,
-  entities: string[] = DEFAULT_ENTITIES,
+  entities: readonly CleanableEntity[] = DEFAULT_ENTITIES,
 ): Promise<void> => {
   for (const entity of entities) {
-    if (
-      databaseService[entity] &&
-      typeof databaseService[entity].deleteMany === 'function'
-    ) {
-      await databaseService[entity].deleteMany({});
-    }
+    // Prisma delegates have incompatible deleteMany signatures, so a union of
+    // them isn't callable; narrow to the shared shape we actually use.
+    const delegate = databaseService[entity] as unknown as DeletableDelegate;
+    await delegate.deleteMany({});
   }
 };
 

@@ -11,6 +11,7 @@ import { ExercisesController } from './exercises.controller';
 import { ExercisesService } from './exercises.service';
 import { UpdateExerciseDto } from './dto/update-exercise.dto';
 import { ExerciseEntity } from './entities/exercise.entity';
+import { SetEntity } from '../sets/entities/set.entity';
 
 const mockCaslAbilityFactory = {
   createForUser: jest.fn(),
@@ -256,7 +257,7 @@ describe('ExerciseController', () => {
     });
 
     it('should log information about retrieving sets', async () => {
-      const mockSets = [];
+      const mockSets: SetEntity[] = [];
       mockExercisesService.findAllSets.mockResolvedValue(mockSets);
 
       await controller.findAllSets(mockExerciseId);

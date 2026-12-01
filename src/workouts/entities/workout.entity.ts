@@ -24,8 +24,9 @@ export class WorkoutEntity implements Workout {
   @ApiProperty({
     description: 'Additional notes about the workout',
     example: 'Focus on lower body exercises',
+    nullable: true,
   })
-  notes: string;
+  notes: string | null;
 
   @ApiProperty({
     description: 'Duration of the workout in minutes',
@@ -42,12 +43,10 @@ export class WorkoutEntity implements Workout {
   exercises?: ExerciseEntity[];
 
   @ApiProperty({
-    description:
-      'Identifier of the user associated with the workout. Can be null if no user is assigned.',
-    required: false,
-    example: 'user-4567-e89b-12d3-a456-426614174001',
+    description: 'Identifier of the user who owns the workout',
+    example: 'e79a2fda-60a0-4422-bd0f-bd98b5f4ed3f',
   })
-  userId: string | null;
+  userId: string;
 
   @ApiProperty({
     description: 'The date and time when the workout was created',

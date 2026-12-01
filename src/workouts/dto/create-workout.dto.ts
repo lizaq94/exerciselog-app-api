@@ -21,9 +21,7 @@ export class CreateWorkoutDto {
   @ApiProperty({
     description: 'The duration of the workout in minutes',
     example: 60,
-    required: false,
   })
   @IsNumber()
-  @IsOptional()
   duration: number;
 }

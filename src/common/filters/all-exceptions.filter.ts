@@ -11,7 +11,7 @@ import { Request, Response } from 'express';
 import { LoggerService } from '../../logger/logger.service';
 
 type ErrorResponse = {
-  apiVersion: string;
+  apiVersion: string | undefined;
   error: {
     statusCode: number;
     message: string;

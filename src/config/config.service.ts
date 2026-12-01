@@ -49,7 +49,13 @@ export class ConfigService {
    * @param defaultValue default value if the variable doesn't exist
    */
   get<T>(key: string, defaultValue?: T): T {
-    return this.configService.get<T>(key, defaultValue);
+    // Keys read without a default are required by the Joi schema in
+    // ConfigModule, so they are always present once the app has booted.
+    const value =
+      defaultValue === undefined
+        ? this.configService.get<T>(key)
+        : this.configService.get<T>(key, defaultValue);
+    return value as T;
   }
 
   /**

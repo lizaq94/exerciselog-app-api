@@ -34,10 +34,12 @@ export class UsersService {
     private readonly hashingProvider: HashingProvider,
   ) {}
 
+  findOne(email: string, throwError?: true): Promise<UserEntity>;
+  findOne(email: string, throwError: false): Promise<UserEntity | null>;
   async findOne(
     email: string,
     throwError: boolean = true,
-  ): Promise<UserEntity> {
+  ): Promise<UserEntity | null> {
     const user = await this.databaseService.user.findUnique({
       where: { email },
       include: { workouts: true },

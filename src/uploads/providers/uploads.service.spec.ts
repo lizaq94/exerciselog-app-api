@@ -4,8 +4,11 @@ import { StorageProvider } from './storage.provider';
 import { DatabaseService } from '../../database/database.service';
 import { ConfigService } from '../../config/config.service';
 import { BadRequestException, ConflictException } from '@nestjs/common';
+import { Readable } from 'node:stream';
 
 const PUBLIC_URL = 'https://test-cdn.example.com';
+// Simulates a request where Multer received no file.
+const noFile = null as unknown as Express.Multer.File;
 
 describe('UploadsService', () => {
   let service: UploadsService;
@@ -66,7 +69,7 @@ describe('UploadsService', () => {
         destination: '',
         filename: '',
         path: '',
-        stream: null,
+        stream: Readable.from([]),
       };
 
       const exerciseId = 'test-exercise-id';
@@ -101,11 +104,11 @@ describe('UploadsService', () => {
     it('should throw BadRequestException when no file provided', async () => {
       const exerciseId = 'test-exercise-id';
 
-      await expect(service.uploadImage(null, exerciseId)).rejects.toThrow(
+      await expect(service.uploadImage(noFile, exerciseId)).rejects.toThrow(
         BadRequestException,
       );
 
-      await expect(service.uploadImage(null, exerciseId)).rejects.toThrow(
+      await expect(service.uploadImage(noFile, exerciseId)).rejects.toThrow(
         'No file provided.',
       );
 
@@ -135,7 +138,7 @@ describe('UploadsService', () => {
           destination: '',
           filename: '',
           path: '',
-          stream: null,
+          stream: Readable.from([]),
         };
 
         await expect(service.uploadImage(mockFile, exerciseId)).rejects.toThrow(
@@ -162,7 +165,7 @@ describe('UploadsService', () => {
         destination: '',
         filename: '',
         path: '',
-        stream: null,
+        stream: Readable.from([]),
       };
 
       const exerciseId = 'test-exercise-id';

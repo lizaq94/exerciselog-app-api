@@ -20,7 +20,7 @@ export class PaginationProvider {
 
     const baseUrl = `${request.protocol}://${request.get('host')}${request.path}`;
 
-    const buildUrl = (page?: number) => {
+    const buildUrl = (page: number | null) => {
       if (!page || page < 1 || page > totalPages) return null;
       const queryParams = new URLSearchParams(
         request.query as Record<string, string>,

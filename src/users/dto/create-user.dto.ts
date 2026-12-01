@@ -38,5 +38,5 @@ export class CreateUserDto {
   })
   @IsString()
   @IsOptional()
-  refreshToken?: string;
+  refreshToken?: string | null;
 }

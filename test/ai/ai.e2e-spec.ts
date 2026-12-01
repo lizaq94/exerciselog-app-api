@@ -1,4 +1,4 @@
-import { INestApplication } from '@nestjs/common';
+import { HttpException, HttpStatus, INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { NON_EXISTENT_UUID } from '../constants/test-ids';
 import {
@@ -82,6 +82,30 @@ describe('AiController (e2e)', () => {
       };
 
       await agent.post('/ai/generate-workout').send(invalidData).expect(400);
+    });
+
+    it('should return 400 when the AI response is not valid JSON', async () => {
+      const { agent } = await setupSingleUser(server);
+      mocks.openRouterProvider.generateWorkout.mockResolvedValueOnce(
+        'not json',
+      );
+
+      await agent
+        .post('/ai/generate-workout')
+        .send(createTestGenerateWorkoutData())
+        .expect(400);
+    });
+
+    it('should pass through the status of an OpenRouter error', async () => {
+      const { agent } = await setupSingleUser(server);
+      mocks.openRouterProvider.generateWorkout.mockRejectedValueOnce(
+        new HttpException('rate limited', HttpStatus.TOO_MANY_REQUESTS),
+      );
+
+      await agent
+        .post('/ai/generate-workout')
+        .send(createTestGenerateWorkoutData())
+        .expect(429);
     });
   });
 

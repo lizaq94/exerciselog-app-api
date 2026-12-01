@@ -5,7 +5,7 @@ import { AiResponseParserService } from '../services/ai-response-parser/ai-respo
 import { AiResponseTransformerService } from '../services/ai-response-transformer/ai-response-transformer.service';
 import { LoggerService } from '../../logger/logger.service';
 import { GenerateWorkoutDto } from '../dto/generate-workout.dto';
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, HttpException, HttpStatus } from '@nestjs/common';
 import { AI_PARSER_ERROR_MESSAGES } from '../services/constants/ai-response-parser.constants';
 
 describe('AiService', () => {
@@ -218,9 +218,12 @@ describe('AiService', () => {
         new BadRequestException(AI_PARSER_ERROR_MESSAGES.INVALID_JSON),
       );
 
-      await expect(
-        service.generateWorkout(mockGenerateWorkoutDto),
-      ).rejects.toThrow(
+      const promise = service.generateWorkout(mockGenerateWorkoutDto);
+      await expect(promise).rejects.toBeInstanceOf(BadRequestException);
+      await expect(promise).rejects.toThrow(
+        AI_PARSER_ERROR_MESSAGES.INVALID_JSON,
+      );
+      expect(mockLoggerService.error).toHaveBeenCalledWith(
         `Failed to generate workout for goal "Build muscle with push pull legs split": ${AI_PARSER_ERROR_MESSAGES.INVALID_JSON}`,
       );
 
@@ -235,6 +238,17 @@ describe('AiService', () => {
       expect(
         mockTransformerService.transformToAppFormat,
       ).not.toHaveBeenCalled();
+    });
+
+    it('should keep the HTTP status of OpenRouter errors', async () => {
+      mockOpenRouterProvider.generateWorkout.mockRejectedValue(
+        new HttpException('rate limited', HttpStatus.TOO_MANY_REQUESTS),
+      );
+
+      await expect(
+        service.generateWorkout(mockGenerateWorkoutDto),
+      ).rejects.toMatchObject({ status: HttpStatus.TOO_MANY_REQUESTS });
+      expect(mockParserService.parse).not.toHaveBeenCalled();
     });
 
     it('should log at each stage of the flow', async () => {

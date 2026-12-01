@@ -101,6 +101,12 @@ export class OpenRouterProvider {
 
       return choice;
     } catch (err) {
+      // Errors raised deliberately above (e.g. empty response) already carry
+      // the right status; don't remap them to a generic 500.
+      if (err instanceof HttpException) {
+        throw err;
+      }
+
       const message = err instanceof Error ? err.message : String(err);
       this.logger.error(
         `OpenRouter API call failed: ${message}`,

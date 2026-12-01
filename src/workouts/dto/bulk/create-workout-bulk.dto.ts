@@ -30,13 +30,11 @@ export class CreateWorkoutBulkDto {
   @ApiProperty({
     description: 'Duration of the workout in minutes',
     example: 60,
-    required: false,
     minimum: 20,
   })
-  @IsOptional()
   @IsInt()
   @Min(20)
-  duration?: number;
+  duration: number;
 
   @ApiProperty({
     description: 'List of exercises in this workout',

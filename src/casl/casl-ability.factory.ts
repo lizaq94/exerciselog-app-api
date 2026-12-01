@@ -22,8 +22,11 @@ export type AppAbility = PrismaAbility<[Action, Subjects]>;
 @Injectable()
 export class CaslAbilityFactory {
   defineAbility(user: UserEntity): AppAbility {
-    const allUserWorkoutIds = user.workouts.map((workout) => workout.id);
-    const allUserExercisesIds = user.workouts.flatMap(
+    // Without the eagerly loaded workouts graph the user owns nothing here,
+    // so nested resources are denied rather than crashing the guard.
+    const workouts = user.workouts ?? [];
+    const allUserWorkoutIds = workouts.map((workout) => workout.id);
+    const allUserExercisesIds = workouts.flatMap(
       (workout) => workout.exercises?.map((exercise) => exercise.id) || [],
     );
 

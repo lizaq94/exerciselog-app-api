@@ -14,8 +14,11 @@ import { UserEntity } from '../users/entities/user.entity';
 import { Response } from 'express';
 import { HashingProvider } from '../common/hashing/hashing.provider';
 import { LoggerService } from '../logger/logger.service';
+import { SentMessageInfo } from 'nodemailer';
 
 describe('AuthService', () => {
+  const mockSentMessage = { messageId: 'test-message-id' } as SentMessageInfo;
+
   let service: AuthService;
   let mockUsersService: jest.Mocked<UsersService>;
   let mockJwtService: jest.Mocked<JwtService>;
@@ -165,7 +168,7 @@ describe('AuthService', () => {
         .mockReturnValueOnce('access-token')
         .mockReturnValueOnce('refresh-token');
       mockHashingProvider.encrypt.mockResolvedValue('hashedRefreshToken');
-      mockMailService.sendUserWelcome.mockResolvedValue(undefined);
+      mockMailService.sendUserWelcome.mockResolvedValue(mockSentMessage);
 
       await service.signup(createUserDto, mockResponse as Response);
 
@@ -236,7 +239,7 @@ describe('AuthService', () => {
         .mockReturnValueOnce('access-token')
         .mockReturnValueOnce('refresh-token');
       mockHashingProvider.encrypt.mockResolvedValue('hashedRefreshToken');
-      mockMailService.sendUserWelcome.mockResolvedValue(undefined);
+      mockMailService.sendUserWelcome.mockResolvedValue(mockSentMessage);
 
       await service.signup(createUserDto, mockResponse as Response);
 
@@ -269,7 +272,7 @@ describe('AuthService', () => {
         .mockReturnValueOnce('access-token')
         .mockReturnValueOnce('refresh-token');
       mockHashingProvider.encrypt.mockResolvedValue('hashedRefreshToken');
-      mockMailService.sendUserWelcome.mockResolvedValue(undefined);
+      mockMailService.sendUserWelcome.mockResolvedValue(mockSentMessage);
 
       const result = await service.signup(
         createUserDto,

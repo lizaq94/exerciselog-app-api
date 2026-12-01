@@ -4,6 +4,7 @@ import { PaginationProvider } from '../common/pagination/pagination.provider';
 import { DatabaseService } from '../database/database.service';
 import { ExercisesService } from '../exercises/exercises.service';
 import { WorkoutsService } from './workouts.service';
+import { WorkoutEntity } from './entities/workout.entity';
 
 describe('WorkoutsService', () => {
   let service: WorkoutsService;
@@ -216,7 +217,7 @@ describe('WorkoutsService', () => {
       expect(result.links).toHaveProperty('previous');
     });
     it('should handle empty results correctly', async () => {
-      const emptyData = [];
+      const emptyData: WorkoutEntity[] = [];
 
       const emptyPaginationResult = {
         data: emptyData,
@@ -631,9 +632,9 @@ describe('WorkoutsService', () => {
       });
 
       expect(result).toEqual(mockWorkoutWithRelations);
-      expect(result.exercises).toHaveLength(2);
-      expect(result.exercises[0].sets).toHaveLength(2);
-      expect(result.exercises[1].sets).toHaveLength(1);
+      expect(result?.exercises).toHaveLength(2);
+      expect(result?.exercises[0].sets).toHaveLength(2);
+      expect(result?.exercises[1].sets).toHaveLength(1);
     });
 
     it('should rollback transaction when exercise creation fails', async () => {

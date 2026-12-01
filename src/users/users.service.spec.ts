@@ -878,9 +878,9 @@ describe('UsersService', () => {
       );
 
       expect(result).toEqual(mockWorkoutWithRelations);
-      expect(result.exercises).toHaveLength(2);
-      expect(result.exercises[0].sets).toHaveLength(2);
-      expect(result.exercises[1].sets).toHaveLength(1);
+      expect(result?.exercises).toHaveLength(2);
+      expect(result?.exercises[0].sets).toHaveLength(2);
+      expect(result?.exercises[1].sets).toHaveLength(1);
     });
 
     it('should throw NotFoundException when user does not exist', async () => {

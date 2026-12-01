@@ -26,7 +26,7 @@ export class UserEntity implements User {
   password: string;
 
   @Exclude()
-  refreshToken: string;
+  refreshToken: string | null;
 
   @ApiProperty({
     description: 'A list of workouts associated with the user (optional)',

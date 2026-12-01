@@ -4,6 +4,7 @@ import { AuthService } from './auth.service';
 import { LoggerService } from '../logger/logger.service';
 import { CreateUserDto } from '../users/dto/create-user.dto';
 import { UserEntity } from '../users/entities/user.entity';
+import { UserIdentityDto } from '../users/dto/user-identity.dto';
 import { Response } from 'express';
 
 describe('AuthController', () => {
@@ -66,9 +67,15 @@ describe('AuthController', () => {
     expect(controller).toBeDefined();
   });
 
+  const mockIdentity: UserIdentityDto = {
+    id: 'user-identity-id',
+    username: 'testuser',
+    email: 'test@example.com',
+  };
+
   describe('login', () => {
     it('should call authService.login and return user data when login is successful', async () => {
-      mockAuthService.login.mockResolvedValue(undefined);
+      mockAuthService.login.mockResolvedValue(mockIdentity);
 
       const result = await controller.login(mockUser, mockResponse as Response);
 
@@ -80,7 +87,7 @@ describe('AuthController', () => {
         mockUser,
         mockResponse,
       );
-      expect(result).toBeUndefined();
+      expect(result).toEqual(mockIdentity);
     });
   });
 
@@ -91,7 +98,7 @@ describe('AuthController', () => {
         email: 'newuser@example.com',
         password: 'securepassword',
       };
-      mockAuthService.signup.mockResolvedValue(undefined);
+      mockAuthService.signup.mockResolvedValue(mockIdentity);
 
       const result = await controller.signUp(
         createUserDto,
@@ -106,13 +113,13 @@ describe('AuthController', () => {
         createUserDto,
         mockResponse,
       );
-      expect(result).toBeUndefined();
+      expect(result).toEqual(mockIdentity);
     });
   });
 
   describe('refreshToken', () => {
     it('should call authService.login to issue a new token for an authenticated user', async () => {
-      mockAuthService.login.mockResolvedValue(undefined);
+      mockAuthService.login.mockResolvedValue(mockIdentity);
 
       const result = await controller.refreshToken(
         mockUser,
@@ -127,7 +134,7 @@ describe('AuthController', () => {
         mockUser,
         mockResponse,
       );
-      expect(result).toBeUndefined();
+      expect(result).toEqual(mockIdentity);
     });
   });
 

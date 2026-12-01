@@ -18,7 +18,7 @@ import { DatabaseService } from '../../database/database.service';
  * @returns Promise<void>
  */
 export const testForbiddenException = async (
-  operation: (id: string, dto?: any) => Promise<any>,
+  operation: (...args: any[]) => Promise<any>,
   id: string,
   serviceName: any,
   mockService: any,

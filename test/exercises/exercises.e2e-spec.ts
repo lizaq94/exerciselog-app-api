@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
+import request from 'supertest';
 import { UpdateExerciseDto } from '../../src/exercises/dto/update-exercise.dto';
 import { NON_EXISTENT_UUID } from '../constants/test-ids';
 import { createTestExerciseData, createTestWorkoutData } from '../fixtures';

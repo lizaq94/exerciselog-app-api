@@ -15,6 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run test:watch` / `npm run test:cov` / `npm run test:verbose`.
 - Single file: `npm run test -- src/workouts/workouts.service.spec.ts`.
 - Single test name: `npm run test -- -t "creates a workout"`.
+- NestJS 12 packages are ESM-only while this project compiles to CommonJS. At runtime Node 24 loads them via native `require(esm)`; Jest can only do the same with `NODE_OPTIONS=--experimental-vm-modules`, which every `test*` script sets. Running `npx jest` directly without it fails with "Must use import to load ES Module".
 
 ### E2E tests (separate Jest config at `test/jest-e2e.json`, `*.e2e-spec.ts`, `maxWorkers: 1`)
 E2E uses a **separate database** configured via `.env.test` (loaded with `dotenv-cli`). Order matters:

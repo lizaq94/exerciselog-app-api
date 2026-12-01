@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
+import request from 'supertest';
 import { UpdateSetDto } from '../../src/sets/dto/update-set.dto';
 import { NON_EXISTENT_UUID } from '../constants/test-ids';
 import {

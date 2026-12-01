@@ -1,4 +1,4 @@
-import * as request from 'supertest';
+import request from 'supertest';
 import { CreateUserDto } from '../../src/users/dto/create-user.dto';
 
 export const loginUser = async (server: any, userData: CreateUserDto) => {

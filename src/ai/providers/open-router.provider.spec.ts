@@ -151,6 +151,13 @@ describe('OpenRouterProvider', () => {
     );
   });
 
+  it('returns 502 when the API responds without content', async () => {
+    mockHttpService.post.mockReturnValue(of({ data: { choices: [] } }));
+
+    await expectHttpException(HttpStatus.BAD_GATEWAY, 'empty response');
+    expect(mockLoggerService.error).toHaveBeenCalledTimes(1);
+  });
+
   it('maps a non-Error rejection to 500', async () => {
     mockHttpService.post.mockReturnValue(throwError(() => 'plain string'));
 

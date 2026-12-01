@@ -11,7 +11,7 @@ import {
   setupTwoUsers,
   teardownE2ETest,
 } from '../helpers';
-import * as request from 'supertest';
+import request from 'supertest';
 
 describe('Uploads (e2e)', () => {
   let app: INestApplication;

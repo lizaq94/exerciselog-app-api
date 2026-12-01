@@ -54,3 +54,6 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Docker
 docker-compose.prod.yml
+
+# TypeScript incremental build info
+*.tsbuildinfo

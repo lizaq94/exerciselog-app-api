@@ -45,11 +45,7 @@ import * as Joi from 'joi';
         OPEN_ROUTER_API_URL: Joi.string()
           .uri()
           .default('https://openrouter.ai/api/v1'),
-      }),
-      validationOptions: {
-        allowUnknown: true,
-        abortEarly: false,
-      },
+      }).options({ allowUnknown: true, abortEarly: false }),
     }),
   ],
   providers: [ConfigService],

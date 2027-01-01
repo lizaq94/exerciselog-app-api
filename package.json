@@ -78,7 +78,7 @@
     "@types/supertest": "^7.2.1",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.26.0",
-    "audit-ci": "^7.1.0",
+    "audit-ci": "^8.1.1",
     "dotenv-cli": "^11.1.0",
     "eslint": "^10.8.0",
     "eslint-config-prettier": "^10.2.0",
